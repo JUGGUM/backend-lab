@@ -1,0 +1,8 @@
+pluginManagement {
+    repositories {
+        mavenCentral()
+    }
+}
+
+rootProject.name = 'backend-lab'
+include('labs:lab-01-concurrency')

@@ -13,7 +13,7 @@
 
 | Lab | 주제 | 핵심 검증 항목 | 진행 상태 |
 | --- | --- | --- | --- |
-| 01 | Concurrency Control | 바우처 초과 발급, 비관적 락과 낙관적 락, 재시도, 락 경합 | 예정 |
+| 01 | Concurrency Control | 바우처 초과 발급, 비관적 락과 낙관적 락, 재시도, 락 경합 | 구현 및 재현 가능 |
 | 02 | Load Testing | TPS, p95/p99, 오류율, 커넥션 풀, 단일·다중 인스턴스 성능 비교 | 예정 |
 | 03 | Distributed Rate Limiting | JVM 내부 카운터, DB 행 잠금, Redis/Lua 원자적 처리, 저장소 장애 | 예정 |
 | 04 | Transactional Outbox | 발송 의도 영속화, SKIP LOCKED, 재시도, 중단된 작업 복구, 멱등성 | 예정 |
@@ -66,6 +66,16 @@
 - 실제 운영 서비스의 성과와 개인 실험에서 관측한 결과를 명확히 구분한다.
 - AI 도구는 대안 탐색과 구현을 보조하는 데 활용하며, 설계 판단과 결과 검증은 직접 수행한다.
 
+## 실행 방법
+
+Java 21과 Docker Compose v2가 필요합니다. 저장소 루트에서 Lab 01 빌드와 PostgreSQL 통합 테스트를 실행합니다.
+
+```sh
+./gradlew :labs:lab-01-concurrency:build
+```
+
+Compose 기동, API 호출, 벤치마크 및 결과 해석은 [Lab 01 문서](labs/lab-01-concurrency/README.md)를 참고하세요. 추후 실험은 `labs/` 아래에 독립 Gradle 모듈로 추가하고, 필요한 경우 모듈별 Compose와 테스트 데이터를 둡니다.
+
 ## 현재 진행 상황
 
-초기 저장소를 생성했습니다. 첫 번째 실험인 **Lab 01 — Concurrency Control**부터 순차적으로 구현할 예정입니다. 아직 실행 가능한 실험 코드나 측정 결과는 포함되어 있지 않습니다.
+**Lab 01 — Concurrency Control**을 구현했습니다. Lab 02부터는 로드맵에 있습니다.

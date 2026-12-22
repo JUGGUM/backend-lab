@@ -1,0 +1,13 @@
+server:
+  address: 127.0.0.1
+  port: 8088
+spring:
+  datasource:
+    url: jdbc:postgresql://127.0.0.1:55432/vouchers
+    username: lab
+    password: lab
+    hikari:
+      maximum-pool-size: 10
+  sql:
+    init:
+      mode: always
